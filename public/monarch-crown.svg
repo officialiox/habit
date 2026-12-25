@@ -122,6 +122,14 @@
     </g>
   </defs>
 
+  <!-- Fragment selectors isolate layers. The plain URL keeps the complete emblem. -->
+  <style>
+    #smoke:target ~ .layer:not(.smoke),
+    #ring:target ~ .layer:not(.ring),
+    #crown:target ~ .layer:not(.crown) { display:none }
+  </style>
+  <g id="smoke"/><g id="ring"/><g id="crown"/>
+  <g class="layer smoke">
   <ellipse cx="231" cy="115" rx="108" ry="85" fill="url(#aura)"/>
   <!-- Layered, displaced ribbons fade to transparency at the sides. -->
   <g stroke="url(#mist)" filter="url(#haze)">
@@ -153,8 +161,9 @@
     </g>
   </g>
 
+  </g>
   <!-- Sight rings, graduations and compass marks. -->
-  <g filter="url(#lift)" opacity=".82">
+  <g class="layer ring" filter="url(#lift)" opacity=".82">
     <ellipse cx="231" cy="109" rx="99" ry="88" stroke="url(#dial)" stroke-width="1.15"/>
     <ellipse cx="231" cy="109" rx="83" ry="70.5" stroke="url(#dial)" stroke-width="1.15"/>
     <use xlink:href="#dialSide"/>
@@ -164,7 +173,7 @@
   </g>
 
   <!-- Cut amethyst crown and two curved bands. -->
-  <g filter="url(#lift)">
+  <g class="layer crown" filter="url(#lift)">
     <use xlink:href="#crownSide"/>
     <use xlink:href="#crownSide" transform="translate(462) scale(-1 1)"/>
     <path d="M231 88L211 125 231 110 249 125Z" fill="url(#facet)"/>
