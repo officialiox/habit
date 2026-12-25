@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="460" height="204" viewBox="0 0 460 204" preserveAspectRatio="none" fill="none">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#a550df" stop-opacity=".34"/>
+      <stop offset=".52" stop-color="#8836bc" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#6321b2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="460" y2="0">
+      <stop stop-color="#8644bf" stop-opacity="0"/>
+      <stop offset=".14" stop-color="#9d54da" stop-opacity=".52"/>
+      <stop offset=".25" stop-color="#bd70fc"/>
+      <stop offset=".43" stop-color="#9641cf" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#9641cf" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#b255ed"/>
+      <stop offset=".9" stop-color="#b464f2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#873dd3" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="haze" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="soft" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="curl" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="204" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".021 .042" numOctaves="3" seed="9" result="swirl"/>
+      <feDisplacementMap in="SourceGraphic" in2="swirl" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".56"/>
+    </filter>
+    <filter id="lift" x="-20%" y="-35%" width="140%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#05010b" flood-opacity=".97"/>
+    </filter>
+    <linearGradient id="dial" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#582577" stop-opacity=".64"/>
+      <stop offset=".3" stop-color="#9351b2" stop-opacity=".8"/>
+      <stop offset=".49" stop-color="#311141" stop-opacity=".28"/>
+      <stop offset=".72" stop-color="#9550c2" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#713797" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#aa71dc" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#9c53cb" stop-opacity=".58"/>
+      <stop offset=".9" stop-color="#a969da" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#dd9ffc"/>
+    </linearGradient>
+    <linearGradient id="point" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#bb6ee8" stop-opacity="0"/>
+      <stop offset=".33" stop-color="#d28bf8"/>
+      <stop offset=".68" stop-color="#b96be1"/>
+      <stop offset="1" stop-color="#ad6cdc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blade" gradientUnits="userSpaceOnUse" x1="0" y1="63" x2="0" y2="134">
+      <stop stop-color="#e5b2ff"/>
+      <stop offset=".3" stop-color="#c487ec"/>
+      <stop offset=".59" stop-color="#ad63de"/>
+      <stop offset=".85" stop-color="#693598"/>
+      <stop offset="1" stop-color="#39124e"/>
+    </linearGradient>
+    <linearGradient id="facet" gradientUnits="userSpaceOnUse" x1="211" y1="85" x2="231" y2="119">
+      <stop stop-color="#c790ed"/>
+      <stop offset=".4" stop-color="#8b49bc"/>
+      <stop offset=".8" stop-color="#582478"/>
+      <stop offset="1" stop-color="#421961"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2=".53" y2="1">
+      <stop stop-color="#efbbff"/>
+      <stop offset=".28" stop-color="#9651be"/>
+      <stop offset=".78" stop-color="#411759"/>
+      <stop offset="1" stop-color="#622f8f"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#401658"/>
+      <stop offset=".18" stop-color="#8346ab"/>
+      <stop offset=".48" stop-color="#ab60d5"/>
+      <stop offset=".5" stop-color="#dca2f9"/>
+      <stop offset=".53" stop-color="#a55bd3"/>
+      <stop offset=".8" stop-color="#7940a0"/>
+      <stop offset="1" stop-color="#39134b"/>
+    </linearGradient>
+    <linearGradient id="band">
+      <stop stop-color="#68378e"/>
+      <stop offset=".07" stop-color="#2c113f"/>
+      <stop offset=".4" stop-color="#612b83"/>
+      <stop offset=".5" stop-color="#8347a7"/>
+      <stop offset=".56" stop-color="#652d8a"/>
+      <stop offset=".92" stop-color="#321246"/>
+      <stop offset="1" stop-color="#632787"/>
+    </linearGradient>
+    <path id="needle" d="M120 16L183 69" stroke="url(#ray)" stroke-width=".85"/>
+    <path id="ticks" d="M118 101l5 .3m-4-6 5.5 .7m-4.4-6.7 5.6 1.1m-4.3-7.6 6.1 1.4m-4.2-8 6.1 2m-3.7-8.4 6 2.2m-3-9.2 5.7 2.8m-2.5-8.3 5 2.7m-1-8.3 4.4 2.7m4-10 2.3 1.8m9.5-11.5 3.8 3.8m1.3-9 4 4.6m3-9.4 4.1 6m6.2-10 2.5 4.5m6.5-8.4 2.1 4.6m7-7.2 1.6 4.5" stroke="#b876dc" stroke-width="1.5"/>
+    <clipPath id="lowerTicks">
+      <rect width="160" height="170"/>
+    </clipPath>
+    <g id="dialSide">
+      <use xlink:href="#ticks" opacity=".57"/>
+      <g clip-path="url(#lowerTicks)">
+        <use xlink:href="#ticks" transform="translate(0 218) scale(1 -1)" opacity=".26"/>
+      </g>
+      <use xlink:href="#needle"/>
+      <use xlink:href="#needle" transform="translate(0 207) scale(1 -1)" opacity=".6"/>
+      <path d="M101 109H156" stroke="#8e50b5" stroke-width=".9"/>
+      <path d="M124 109L135 104 143 109 135 114Z" fill="#31103e" stroke="#ac6ed7" stroke-width="1.6"/>
+      <path d="M126 109L135 104" stroke="#df9ff9" stroke-width=".9"/>
+    </g>
+    <g id="axis">
+      <path d="M231 4V28L225 37 231 46 237 37 231 28M231 46V55" fill="#36154a" stroke="url(#point)" stroke-width="1.6"/>
+      <path d="M225 37L231 28 237 37 231 46Z" stroke="#cd88f9" stroke-width="1.7"/>
+    </g>
+    <g id="crownSide">
+      <path d="M183 134L164.5 86 192 112.5 196 100 211 118 226 100 216.5 91.5 231 63.5V126Q199 126 183 134Z" fill="url(#blade)"/>
+      <path d="M196 105.5L193.2 117 169.5 93 184 132.5 231 126V88L211 122.4Z" fill="#381549"/>
+      <path d="M231 89L211 120 199 108 197 106 193 117 166 88 183.6 132.7 231 125Z" fill="url(#facet)"/>
+      <path d="M166 88L184 132.3 188.5 124 194 121Z" fill="url(#side)"/>
+      <path d="M171 97L186 128 191.5 121Z" fill="#271035" opacity=".78"/>
+      <path d="M184 132L199 112 210.5 125 231 110V126Z" fill="#401b5b"/>
+      <path d="M196 102L200.5 107.5 199 109 211 120 221 106 211 125 199 113.6 193.8 121.5 192 117Z" fill="url(#side)"/>
+      <path d="M168 92L193 121 198 113 211 125 231 97 231 126 184 132Z" fill="#2c0b43" opacity=".55"/>
+      <path d="M165 87L183 132 187 126M171 95L193 121 198 111 211 125 227 101" stroke="#b76bd9" stroke-opacity=".55" stroke-width="1.5"/>
+      <path d="M170 95L184 132 197 114 189 120Z" fill="#773c9b" opacity=".32"/>
+      <path d="M165 86.5L192 113 196 100.5 211 118.5 226 100 217 91.5 231 64" stroke="url(#blade)" stroke-width="1.25"/>
+      <path d="M165 86.5L175 97M196 100.5L202 107.5M227 71L231 64" stroke="#efbaff" stroke-width="1.15"/>
+    </g>
+  </defs>
+
+  <ellipse cx="231" cy="115" rx="108" ry="85" fill="url(#aura)"/>
+  <!-- Layered, displaced ribbons fade to transparency at the sides. -->
+  <g stroke="url(#mist)" filter="url(#haze)">
+    <path d="M0 88Q56 63 79 97C117 151 127 112 194 168M271 171C354 166 381 139 407 107S445 86 460 63" stroke-width="25" opacity=".25"/>
+    <path d="M30 80Q95 52 74 35M334 149Q383 148 401 94T460 37" stroke-width="25" opacity=".15"/>
+  </g>
+  <g filter="url(#curl)">
+    <g fill="url(#mist)" filter="url(#soft)" opacity=".27">
+      <path d="M1 90Q92 56 74 27 104 60 51 70 80 70 90 101C112 128 127 104 150 135L192 158C151 153 144 130 119 131 78 130 89 103 51 92Q25 80 1 90Z"/>
+      <path d="M256 176C313 158 348 175 383 125 413 85 387 91 460 54L460 84Q425 91 419 116C383 119 366 170 322 170Z"/>
+    </g>
+    <g fill="url(#mist)">
+      <path opacity=".14" d="M6 93C26 77 64 84 76 102 103 145 117 109 152 143 164 156 184 160 192 158 158 149 139 116 121 119 90 120 81 103 73 92 60 76 34 74 6 93Z"/>
+      <path opacity=".24" d="M37 84C87 80 74 104 99 114 121 123 123 112 139 131 132 124 120 123 119 125 85 130 87 87 37 84Z"/>
+      <path opacity=".13" d="M2 99C21 72 103 73 66 36 108 65 58 71 40 82Q56 76 81 94 46 57 2 99Z"/>
+      <path opacity=".13" d="M278 168Q339 167 348 152C357 133 383 129 397 105 412 78 427 83 457 62 405 107 442 95 396 117 362 132 379 145 364 147 335 151 355 164 278 168Z"/>
+      <path opacity=".13" d="M305 178C334 156 371 169 386 128 402 87 404 88 451 73 406 93 406 111 392 120 372 164 349 158 305 178Z"/>
+      <path opacity=".28" d="M254 183C282 154 330 174 348 148Q301 181 254 183Z"/>
+      <path opacity=".27" d="M271 165Q357 166 397 123Q375 165 277 173Z"/>
+      <path opacity=".13" d="M314 171Q364 155 364 146T420 91Q365 135 397 123Q384 147 366 142T314 171Z"/>
+      <path opacity=".1" d="M62 94C84 102 100 134 117 127S137 149 173 152Q141 121 107 120T62 94Z"/>
+      <path opacity=".13" d="M298 171C380 143 422 128 454 73L411 115Q350 163 298 171Z"/>
+      <path opacity=".17" filter="url(#soft)" d="M347 71C369 58 359 31 404 15 385 31 381 55 347 71Z"/>
+    </g>
+    <g stroke="url(#mist)" opacity=".29" stroke-width="1.3">
+      <path d="M10 96C17 82 70 63 86 105 96 132 130 114 147 140S182 154 195 160"/>
+      <path d="M36 86Q113 57 67 32Q76 52 49 59M26 81Q59 79 87 110C109 132 131 110 157 149"/>
+      <path d="M278 177C308 150 361 182 385 130Q420 113 421 94L451 67M295 161C337 170 347 153 370 138Q414 117 444 76"/>
+    </g>
+  </g>
+
+  <!-- Sight rings, graduations and compass marks. -->
+  <g filter="url(#lift)" opacity=".82">
+    <ellipse cx="231" cy="109" rx="99" ry="88" stroke="url(#dial)" stroke-width="1.15"/>
+    <ellipse cx="231" cy="109" rx="83" ry="70.5" stroke="url(#dial)" stroke-width="1.15"/>
+    <use xlink:href="#dialSide"/>
+    <use xlink:href="#dialSide" transform="translate(462) scale(-1 1)"/>
+    <use xlink:href="#axis"/>
+    <use xlink:href="#axis" transform="translate(0 210) scale(1 -1)" opacity=".72"/>
+  </g>
+
+  <!-- Cut amethyst crown and two curved bands. -->
+  <g filter="url(#lift)">
+    <use xlink:href="#crownSide"/>
+    <use xlink:href="#crownSide" transform="translate(462) scale(-1 1)"/>
+    <path d="M231 88L211 125 231 110 249 125Z" fill="url(#facet)"/>
+    <path d="M231 89L232 111 251 125Z" fill="#461763" opacity=".58"/>
+    <path d="M211 124L226 100 218 91 231 65 244 91 236 100 251 124 248 120 231 92 214 120Z" fill="url(#blade)" opacity=".48"/>
+    <path d="M231 71L220 91 225.5 97.5 231 88Z" fill="url(#facet)" stroke="#532176" stroke-width=".85"/>
+    <path d="M231 71L242 91 236.5 97.5 231 88Z" fill="#50216e" stroke="#411354" stroke-width=".85"/>
+    <path d="M231 71V88" stroke="#b472da" stroke-width=".95"/>
+    <path d="M220 125.5L231 110 241.5 125.5Z" fill="url(#rim)" stroke="#2b0c3c" stroke-width="1.1"/>
+    <path d="M231 112L241 125H231Z" fill="#502478" opacity=".7"/>
+    <path d="M182 135Q231 119 280 135L279 140Q231 127 183 140Z" fill="#160822"/>
+    <path d="M183 137Q231 122 279 137V145Q231 131 183 145Z" fill="url(#band)" stroke="#713693" stroke-width=".8"/>
+    <path d="M183 134Q231 119 279 134L280 130Q231 115 182 130Z" fill="url(#rim)" stroke="#2a0b3d" stroke-width=".75" transform="translate(0 1)"/>
+    <path d="M183 132Q231 118 279 132M184 137L184 144M278 137L278 144" stroke="#a35ec9" stroke-width="1.3" opacity=".62"/>
+    <path d="M182.5 145Q231 131 279.5 145M184 137V144M278 137V144" stroke="url(#rim)" stroke-width="1.7"/>
+    <path d="M229.5 130L231 134 232.5 130Z" fill="#de9dff" opacity=".78"/>
+    <path d="M186 145Q231 155 276 145" stroke="url(#rim)" opacity=".26"/>
+  </g>
+</svg>

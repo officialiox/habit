@@ -1,0 +1,8 @@
+# Next.js
+typescript.tsbuildinfo
+.next
+node_modules
+.env*
+!.env.example
+
+.pnpm-store/

@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';
+export default function manifest():MetadataRoute.Manifest{return{name:'Habit Traker · Discipline System',short_name:'Habit Traker',description:'Track habits, goals, food, and personal commitments.',start_url:'/',scope:'/',display:'standalone',background_color:'#060b16',theme_color:'#060b16',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]};}

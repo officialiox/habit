@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 34" fill="none">
+  <defs>
+    <linearGradient id="edge"><stop stop-color="#753002"/><stop offset=".13" stop-color="#ffc211"/><stop offset=".27" stop-color="#fff199"/><stop offset=".48" stop-color="#e99300"/><stop offset=".63" stop-color="#8d3b00"/><stop offset=".85" stop-color="#ea8c00"/><stop offset="1" stop-color="#733300"/></linearGradient>
+    <linearGradient id="rim" x2=".8" y2=".8"><stop stop-color="#ffd62a"/><stop offset=".34" stop-color="#ffffd9"/><stop offset=".62" stop-color="#ffb800"/><stop offset=".8" stop-color="#ffed6b"/><stop offset="1" stop-color="#fffcec"/></linearGradient>
+    <linearGradient id="face" x2=".85" y2=".7"><stop stop-color="#ac4600"/><stop offset=".5" stop-color="#ffd819"/><stop offset="1" stop-color="#cf6400"/></linearGradient>
+  </defs>
+  <ellipse cx="18.4" cy="19" rx="16.4" ry="12.5" transform="rotate(-29 18.4 19)" fill="url(#edge)" stroke="#532800"/>
+  <g transform="rotate(-29 17 15)">
+    <ellipse cx="17" cy="15" rx="16.2" ry="11.8" fill="url(#rim)"/>
+    <ellipse cx="17" cy="15" rx="13.2" ry="9.3" fill="url(#face)" stroke="#c37400"/>
+    <path d="m21 10-8 5 5 1-5 4 9-5-5-1z" fill="#bd6000" transform="translate(.6 .8)"/>
+    <path d="m21 10-8 5 5 1-5 4 9-5-5-1z" fill="#fffaa4"/>
+    <path d="M7 8q10-7 19-2" stroke="#fff" stroke-linecap="round" stroke-width="1.4"/>
+  </g>
+</svg>

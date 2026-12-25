@@ -1,0 +1,272 @@
+@font-face {
+  font-family: 'Monarch Display';
+  src: url('../fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Monarch Text';
+  src: url('../fonts/roboto.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.monarch-shell {
+  /* One design unit matches one pixel on the approved 1672px canvas. */
+  --u: clamp(.72px, .059809vw, 1.18px);
+  --rail: calc(78 * var(--u));
+  --bar: calc(62 * var(--u));
+  --display: 'Monarch Display', 'Arial Black', sans-serif;
+  min-height: 100vh;
+  padding-left: var(--rail);
+  background-color: #08040e;
+  background-image:
+    linear-gradient(#72339314 1px,transparent 1px),
+    linear-gradient(90deg,#72339314 1px,transparent 1px),
+    radial-gradient(ellipse at 47% 40%,#19082366,transparent 72%);
+  background-size: calc(42 * var(--u)) calc(42 * var(--u)), calc(42 * var(--u)) calc(42 * var(--u)), auto;
+  background-position: calc(26 * var(--u)) calc(8 * var(--u));
+  color: #fcf9ff;
+  font-family: 'Monarch Text', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.monarch-shell :focus-visible {
+  outline: 2px solid #e6abff;
+  outline-offset: 3px;
+}
+.monarch-rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 32;
+  background: #0a0411;
+  border-right: 1px solid #622875;
+}
+.monarch-mark {
+  width: calc(46 * var(--u));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-top: calc(8 * var(--u));
+  border-radius: calc(11 * var(--u));
+  border: 1px solid #572366;
+}
+.monarch-mark svg { width: 60%; }
+.rail-rule {
+  flex: 1;
+  margin: calc(14 * var(--u)) 0 calc(18 * var(--u));
+  border-left: 1px solid #5a2a70;
+}
+.monarch-mark:hover { background: #38124e; }
+.monarch-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  border-bottom: 1px solid #592469;
+  background: linear-gradient(100deg,#09040f,#110619 65%,#0b0512);
+  padding: 0 calc(13 * var(--u)) 0 calc(52 * var(--u));
+  gap: calc(45 * var(--u));
+  white-space: nowrap;
+}
+.monarch-brand {
+  display: flex;
+  gap: calc(15 * var(--u));
+  align-items: center;
+  text-transform: uppercase;
+  font: 700 calc(16 * var(--u))/1 var(--display);
+  letter-spacing: .25em;
+}
+.monarch-brand svg { width: calc(32 * var(--u)); height: auto; color: #d065ff; stroke-width: 1.65; }
+.monarch-nav {
+  flex: 1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+.monarch-nav a, .monarch-drawer nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(13 * var(--u));
+  padding-inline: calc(19 * var(--u));
+  height: calc(44 * var(--u));
+  border-radius: calc(16 * var(--u));
+  border: 1px solid transparent;
+  font-size: max(13px, calc(18 * var(--u)));
+  font-weight: 465;
+  color: #f3d7ff;
+}
+.monarch-nav a { flex: 1 0 auto; }
+.monarch-nav svg, .monarch-drawer nav svg { width: calc(25 * var(--u)); height: auto; stroke-width: 1.6; }
+.monarch-nav a:hover, .monarch-drawer nav a:hover { background-color: #331447; }
+.monarch-shell nav a[aria-current="page"] {
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(115deg,#301047,#5d2386 49%,#351049);
+  border-color: #f4ceff;
+  box-shadow: inset 0 0 14px #bc58ff47,0 0 10px #aa44ff47,0 0 1px 1px #8d4fb6;
+}
+.nav-alert {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 100px;
+  padding: 1px 5px;
+  background: #bd1846;
+  color: white;
+  font-size: 11px;
+}
+.nav-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(88 * var(--u));
+  height: calc(44 * var(--u));
+  padding-inline: calc(13 * var(--u));
+  position: relative;
+  gap: calc(12 * var(--u));
+  margin-left: calc(22 * var(--u));
+  border: 1px solid #532265;
+  border-radius: 100px;
+  font: 700 calc(19 * var(--u))/1 var(--display);
+  background: #09030e;
+}
+.nav-wallet::before {
+  content: '';
+  position: absolute;
+  left: calc(-34 * var(--u));
+  height: 72%;
+  border-left: 1px solid #683185;
+}
+.monarch-coin {
+  display: inline-block;
+  flex: none;
+  width: calc(26 * var(--u));
+  aspect-ratio: 36 / 34;
+  background: url('/monarch-coin.svg') center / contain no-repeat;
+  filter: drop-shadow(0 1px 3px #09020f);
+}
+.mobile-menu { display: none; }
+.monarch-drawer {
+  margin: 0;
+  height: 100dvh;
+  max-height: none;
+  width: min(320px, 90vw);
+  padding: 22px;
+  border-right: 1px solid #8b4eae;
+  background: #0b0512;
+  color: #fff;
+}
+.monarch-drawer::backdrop { background: #050109ba; }
+.monarch-drawer nav { display: grid; gap: 4px; margin: 20px 0; }
+.monarch-drawer nav a { justify-content: start; font-size: 16px; height: 44px; }
+
+.monarch-panel {
+  position: relative;
+  min-width: 0;
+  border-radius: calc(10 * var(--u));
+  border: 1px solid #8649a5;
+  background: linear-gradient(115deg,#0c0513f7,#100619f7 60%,#0c0513fa);
+  box-shadow: inset 0 0 30px #40115e1c,0 0 18px #4109581f;
+  transition: border-color .18s;
+}
+.monarch-panel:hover { border-color: #bc74e2; }
+.monarch-corners {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid #fceaff;
+  pointer-events: none;
+  z-index: 1;
+  --arm: calc(16 * var(--u));
+  mask: conic-gradient(black 0 0) top left, conic-gradient(black 0 0) top right,
+        conic-gradient(black 0 0) bottom left, conic-gradient(black 0 0) bottom right;
+  mask-size: var(--arm) var(--arm);
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px #ca66ff);
+}
+.monarch-kicker, .monarch-title {
+  font-family: var(--display);
+  text-transform: uppercase;
+}
+.monarch-kicker {
+  font-size: max(10px, calc(12 * var(--u)));
+  font-weight: 700;
+  line-height: calc(16 * var(--u));
+  letter-spacing: .34em;
+  color: #f0baff;
+}
+.monarch-title {
+  font-size: calc(24 * var(--u));
+  line-height: calc(30 * var(--u));
+  font-weight: 810;
+  letter-spacing: .046em;
+}
+.monarch-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c084df;
+  height: calc(30 * var(--u));
+  border-radius: calc(7 * var(--u));
+  box-shadow: inset 0 0 9px #8f32bf24;
+  padding-inline: calc(12 * var(--u));
+  font-size: max(11px,calc(14 * var(--u)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.monarch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  border-radius: calc(7 * var(--u));
+  border: 1px solid #c474ff;
+  background: linear-gradient(110deg,#6828a0,#8535c7 56%,#662696);
+  box-shadow: inset 0 0 12px #ebacff38,0 0 10px #a554ff12;
+  transition: filter .15s ease;
+}
+.monarch-button:hover { filter: brightness(1.2); }
+.monarch-button:active { filter: brightness(.92); }
+
+@media (max-width: 1220px) {
+  .monarch-top { padding-inline: 16px; gap: 15px; }
+  .monarch-nav a { padding-inline: 9px; gap: 6px; }
+  .monarch-brand { letter-spacing: .18em; }
+  .nav-wallet::before { left: -14px; }
+  .nav-wallet { margin-left: 8px; }
+}
+@media (min-width: 981px) and (max-width: 1080px) {
+  .monarch-top { gap: 10px; padding-inline: 12px; }
+  .monarch-brand { letter-spacing: .12em; gap: 6px; }
+  .monarch-nav { gap: 2px; }
+  .monarch-nav a { padding-inline: 6px; }
+}
+@media (max-width: 980px) {
+  .monarch-shell { --u: clamp(.8px, .14vw, 1px); --rail: 0px; --bar: 56px; }
+  .monarch-rail, .monarch-nav, .nav-wallet::before { display: none; }
+  .mobile-menu { display: grid; place-items: center; height: 42px; }
+  .monarch-brand { font-size: 14px; }
+  .nav-wallet { margin-left: auto; }
+  .monarch-main { padding-bottom: 78px; }
+
+}
+@media (max-width: 480px) {
+  .monarch-top { padding-inline: 12px; gap: 8px; }
+  .monarch-brand { font-size: 12px; gap: 7px; letter-spacing: .1em; }
+  .monarch-brand svg { width: 22px; }
+  .nav-wallet { min-width: 0; gap: 6px; padding: 0 10px; }
+  .nav-wallet .monarch-coin { width: 18px; }
+}
