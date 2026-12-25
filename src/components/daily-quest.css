@@ -19,11 +19,6 @@
   margin: 0 calc(13 * var(--u)) calc(17 * var(--u)) calc(11 * var(--u));
 }
 
-.quest-heading .monarch-title {
-  margin-top: calc(7 * var(--u));
-  font-size: calc(26 * var(--u));
-}
-
 .quest-heading a:hover .monarch-title { color: #e7b7ff; }
 .quest-heading .monarch-badge { margin-top: calc(10 * var(--u)); }
 
@@ -143,29 +138,15 @@
 
 .quest-groups {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: calc(18 * var(--u));
 }
-.quest-group {
-  min-height: calc(132 * var(--u));
-  border-radius: calc(12 * var(--u));
-  border: 1px solid #743d8e;
-  background: #0b0510a6;
-  overflow: hidden;
-  padding-bottom: calc(10 * var(--u));
-}
-.quest-group h3 {
-  font: 800 max(12px, calc(16 * var(--u))) / 1.15 var(--display);
-  display: flex;
-  align-items: center;
-  min-height: calc(35 * var(--u));
-  letter-spacing: .16em;
-  padding: 0 calc(20 * var(--u));
-  border-bottom: 1px solid #42204e;
-  margin-bottom: calc(6 * var(--u));
-  background: linear-gradient(100deg, #2814378c, #190d24b8);
-}
-
+.quest-group {min-width:0}
+.quest-group h3 {font:500 13px/1.5 'Monarch Text',sans-serif;color:#bcb0cb}
+.quest-heading,.quest-mandatory {margin-inline:0}
+.quest-strip {background:#7b4db521;border:1px solid #7b4db54a;border-radius:8px}
+.quest-strip h3 {color:#b89adc;font-weight:500}
+.quest-clock,.quest-clock span {color:#fbbf24}
 .quest-empty,
 .quest-feedback {
   display: flex;

@@ -7,16 +7,16 @@
   align-items: center;
 }
 .overview-header {
-  min-height: calc(91 * var(--u));
+  min-height: clamp(94px,11vh,120px);
   justify-content: space-between;
   gap: 12px;
-  padding: calc(8 * var(--u));
+  padding: 16px 0;
 }
 .overview-header .monarch-kicker { font-size: max(9px,calc(11.5 * var(--u))); }
 .overview-header .monarch-kicker span { margin-inline: .85em; }
 .overview-header h1 {
   margin-top: calc(4 * var(--u));
-  font: 800 calc(32 * var(--u))/1.18 var(--display);
+  font: 700 calc(32 * var(--u))/1.18 "Monarch Text", sans-serif;
   letter-spacing: .005em;
 }
 .overview-actions {
@@ -39,34 +39,27 @@
   align-items: center;
   padding: calc(20 * var(--u)) calc(33 * var(--u)) calc(23 * var(--u)) calc(47 * var(--u));
   background:
-    radial-gradient(ellipse at 63% 105%,#34104c,transparent 65%),
-    linear-gradient(106deg,#0e0617 5%,#11051b 55%,#180828);
+    radial-gradient(ellipse at 35% 0%,#261b39,transparent 82%),
+    linear-gradient(106deg,#130d20,#100a19);
 }
 .player-card::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 46.5%;
-  width: 32.72%;
-  background: url('/monarch-crown.svg') center / 100% 100% no-repeat;
-  pointer-events: none;
+  inset: 0 auto 0 62%;
+  width: 18%;
+  background: url('/monarch-crown.svg#crown') center / 245% auto no-repeat,
+    url('/monarch-crown.svg#smoke') center / 160% auto no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+  opacity:.56;
+  pointer-events:none;
 }
-.player-progress { position: relative; width: 50%; transform: translateY(calc(-1.5 * var(--u))); }
+.player-progress { position: relative; width: 63%; transform: translateY(calc(-1.5 * var(--u))); }
 .player-progress .player-rank {
-  font-family: var(--display);
-  min-width: calc(226 * var(--u));
-  gap: calc(11 * var(--u));
-  font-weight: 700;
-  letter-spacing: .245em;
-  text-transform: uppercase;
+  background:linear-gradient(115deg,#5935a0,#412376);border:1px solid #9a6bcc;
+  box-shadow:0 0 16px #7b4db575;color:white;text-transform:uppercase;height:30px;
+  padding-inline:14px;font-size:13px;letter-spacing:0;
 }
-.player-rank svg { width: calc(18 * var(--u)); height: auto; color: #edc5ff; }
-.player-progress h2 {
-  font: 820 calc(51 * var(--u))/1 var(--display);
-  text-transform: uppercase;
-  margin: calc(10 * var(--u)) 0 calc(11 * var(--u)) -1px;
-  letter-spacing: .056em;
-}
-.player-experience { margin: 0 calc(9 * var(--u)) 0 calc(6 * var(--u)); }
+.player-progress h2 {font-size:28px;font-weight:700;text-transform:uppercase;margin:12px 0 5px}
 .player-labels, .player-stats {
   font-weight: 600;
   text-transform: uppercase;
@@ -74,38 +67,23 @@
   letter-spacing: .115em;
   color: #f1d4ff;
 }
-.player-labels { line-height: 1.24; margin-bottom: calc(10 * var(--u)); }
-.player-labels span:nth-child(2) {
-  color: white;
-  letter-spacing: .025em;
-  margin-left: auto;
-  padding-right: calc(25 * var(--u));
-  margin-right: calc(24 * var(--u));
-  border-right: 1px solid #a368ca;
-}
-.player-bar {
-  overflow: hidden;
-  position: relative;
-  height: calc(22 * var(--u));
-  border: 1px solid #e9d1f5;
-  border-radius: calc(10 * var(--u));
-  background-color: #09040ea8;
-}
+.player-labels {margin-top:9px;color:#bcb0cb;font-weight:400;letter-spacing:.02em}
+.player-labels span:nth-child(2) {padding-right:12px;margin-right:12px;border-right:1px solid #7b4db580}
+.monarch-shell .player-card .player-bar {height:8px;overflow:hidden;border-radius:9px;background:#d6c1e81c}
 .player-bar div { height: 100%; background: linear-gradient(90deg,#742fb4,#c871ff); }
-.player-bar i { position: absolute; width: 1.5px; bottom: 20%; height: 40%; background: #fcdeff; }
 .player-stats {
   position: relative;
-  width: 20.4%;
+  width: 18%;
   display: grid;
   gap: calc(14 * var(--u));
 }
 .player-stats > * {
   min-height: calc(71 * var(--u));
   gap: calc(23 * var(--u));
-  border: 1px solid #633874;
+  border:1px solid #7b4db54a;
   border-radius: calc(12 * var(--u));
   padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(23 * var(--u));
-  background: #0a040ff0;
+  background: #d6c1e809;
 }
 .player-stats a:hover, .reward-detail:hover { border-color: #bb7ddf; }
 .player-stats svg, .player-stats .monarch-coin { width: calc(34 * var(--u)); height: auto; flex: none; }
@@ -115,26 +93,26 @@
   color: #fff;
   display: block;
   margin-top: calc(1 * var(--u));
-  font: 800 calc(21 * var(--u))/1.15 var(--display);
+  font: 600 14px/1.3 "Monarch Text",sans-serif;
   letter-spacing: .025em;
 }
 .player-stats .long-streak { font-size: calc(18 * var(--u)); letter-spacing: 0; }
-.player-stats a strong { font-size: calc(24 * var(--u)); }
+.player-stats a strong { font-size:18px;color:#fbbf24 }
 
 .dashboard-pair {
   display: grid;
-  grid-template-columns: minmax(0,.992fr) minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   margin-top: calc(19.5 * var(--u));
   gap: calc(18 * var(--u));
   min-height: calc(360 * var(--u));
 }
-.dashboard-secondary { min-height: 0; grid-template-columns: minmax(0,.975fr) minmax(0,1fr); }
+.dashboard-secondary { min-height: 0; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 .dashboard-secondary .monarch-panel {
   min-height: calc(165 * var(--u));
   padding: calc(13 * var(--u)) calc(28 * var(--u));
 }
 .dashboard-secondary header {
-  padding-inline: calc(10 * var(--u));
+  padding-inline:0;
   margin-bottom: calc(12 * var(--u));
 }
 .dashboard-secondary .monarch-title {
@@ -143,18 +121,9 @@
 }
 .dashboard-secondary header a:hover { color: #edb9ff; }
 .debt-clear {
-  display: grid;
-  place-items: center;
-  min-height: calc(65 * var(--u));
-  background: #06130fa8;
-  border: 1px solid #09866a;
-  border-radius: calc(10 * var(--u));
-  color: #54f8ae;
-  font-size: calc(20 * var(--u));
-  letter-spacing: .095em;
-  font-weight: 800;
-  text-align: center;
-  text-transform: uppercase;
+  display:flex;align-items:center;gap:9px;padding:12px 14px;min-height:48px;
+  background:#10b9811a;border:1px solid #10b98152;border-radius:9px;
+  color:#54d79c;font-size:14px;font-weight:500;text-transform:uppercase;
 }
 .alert-card.has-debt { border-color: #f43f5e; }
 .has-debt .monarch-kicker { color: #ffa4b3; }
@@ -214,7 +183,7 @@
   .player-progress { width: 60%; }
   .player-labels { flex-wrap: wrap; }
   .player-stats { width: 30%; }
-  .player-card::before { opacity: .48; left: 43%; width: 44%; }
+  .player-card::before { opacity: .48; left: 55%; width: 18%; }
   .player-labels span:nth-child(2) { margin-right: 10px; padding-right: 10px; }
   .player-labels { font-size: 12px; }
   .player-stats strong, .player-stats .long-streak { font-size: 16px; }
@@ -224,7 +193,7 @@
   .player-progress, .player-stats { width: 100%; }
   .player-progress .player-rank { padding-inline: 8px; letter-spacing: .12em; min-width: 0; }
   .player-progress h2 { font-size: 34px; }
-  .player-card::before { width: 48%; height: 112px; left: auto; right: 0; top: 0; opacity: .78; }
+  .player-card::before { width: 40%; height: 112px; left: auto; right: 0; top: 0; opacity: .78; }
   .player-stats { grid-template-columns: 1fr 1.3fr; gap: 8px; }
   .player-stats strong, .player-stats .long-streak { font-size: 14px; }
   .player-stats svg, .player-stats .monarch-coin { width: 22px; }
@@ -246,10 +215,95 @@
 @media (max-width: 380px) {
   .player-stats > * { padding-inline: 6px; gap: 5px; }
   .player-stats strong, .player-stats .long-streak { font-size: 12px; }
-  .player-labels span:last-child { display:none; }
-  .player-labels span:nth-child(2) { border: 0; padding: 0; }
-  .player-card::before { width: 50%; height: 90px; }
+
+  .player-card::before { width: 38%; height: 90px; }
   .overview-header .monarch-kicker span { margin: 0; }
   .overview-header .monarch-kicker { font-size: 8px; }
   .overview-header h1 { font-size: 21px; }
+}
+
+.dashboard-pair .monarch-panel {
+  border-radius:12px;background:rgba(17,10,29,.9);box-shadow:none;
+}
+.dashboard-pair .monarch-panel:not(.has-debt):not(:hover) {border-color:rgba(123,77,181,.22)}
+.monarch-dashboard .monarch-button {
+  background:#faf5ff;color:#07050c;font-weight:700;border:0;border-radius:8px;
+  box-shadow:none;letter-spacing:0;font-size:14px;padding-inline:14px;
+}
+.monarch-dashboard .monarch-button:hover {background:#f1e9fa;filter:none}
+.monarch-dashboard .nutrition-snacks a {font-size:12px}
+.gift-tile {
+  display:grid;place-items:center;flex:none;border-radius:8px;width:40px;height:40px;
+  color:#fbbf24;background:#f59e0b26;border:1px solid #f59e0b4d;
+}
+.reward-detail {border-color:#7b4db54a;background:#d6c1e809;align-items:center}
+.unlock-progress progress {height:8px;border:none;background:#d6c1e81c}
+.overview-actions time {color:#bcb0cb;padding:0;border:none;font-size:14px}
+.overview-header .monarch-kicker {color:#b18be5}
+.player-stats {letter-spacing:.03em;color:#bcb0cb;font-weight:400}
+
+/* Shadow Monarch shares the motion and visibility controls with Frost. */
+[data-winter=false][data-atmosphere=true] .player-card::before {
+  animation: shadow-hover 7s ease-in-out infinite;
+}
+[data-winter=false][data-atmosphere=true] .player-card::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:71%;
+  top:50%;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:transparent;
+  box-shadow:-54px -32px #c89aff, 39px -42px #ab6bff,
+    61px 12px #d6c1e8, -34px 40px #9a6bcc, 12px 48px #bc85ff;
+  filter:drop-shadow(0 0 4px #9a6bcc);
+  opacity:0;
+  animation:shadow-embers 8s ease-in-out infinite;
+}
+@media(max-width:680px){
+  [data-winter=false][data-atmosphere=true] .player-card::after {
+    left:79%;top:55px;scale:.7;
+  }
+}
+[data-winter=false] .player-bar div {
+  background:linear-gradient(110deg,transparent 43%,#faf5ff70,transparent 57%) 180% 0/250% 100% no-repeat,
+    linear-gradient(90deg,#7b4db5,#be92ff);
+  animation:shine 10s infinite;
+}
+[data-winter=false] .quest-check[data-burst=true][aria-pressed=true] .quest-box {
+  animation:quest-confirm .55s ease-out;
+}
+.monarch-dashboard .monarch-button, .gift-tile {
+  transition:background-color .18s,box-shadow .18s,transform .18s;
+}
+.monarch-dashboard .monarch-button:is(:hover,:focus-visible) {
+  box-shadow:0 0 16px #b89adc40;
+}
+.monarch-dashboard .monarch-button:active {transform:translateY(1px)}
+.reward-detail:is(:hover,:focus-visible) .gift-tile {
+  background:#f59e0b36;
+  box-shadow:0 0 16px #f59e0b2e;
+  transform:translateY(-2px);
+}
+.dashboard-pair .monarch-panel:not(.has-debt):focus-within {
+  border-color:#9a6bcc99;
+}
+@keyframes shadow-hover {
+  50% {translate:0 -4px;filter:drop-shadow(0 3px 9px #9a6bcc88);opacity:.82}
+}
+@keyframes shadow-embers {
+  0% {translate:-3px 15px}
+  42% {opacity:.78}
+  100% {translate:4px -19px}
+}
+@keyframes quest-confirm {
+  from {box-shadow:0 0 0 0 #9a6bccb3}
+  to {box-shadow:0 0 0 9px #9a6bcc00}
+}
+@media(min-width:981px){
+  .monarch-shell .dashboard-pair .monarch-title {font-size:17px}
+  .monarch-shell .dashboard-pair header {margin:0 0 18px}
+  .player-stats > * {padding-inline:12px;gap:10px}
 }

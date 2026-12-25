@@ -124,7 +124,7 @@ export function DailyQuest({ habits, logs, today }: DailyQuestProps) {
 
   return (
     <section className="monarch-panel daily-quests" aria-labelledby="daily-quest-title">
-      <span className="monarch-corners" aria-hidden="true" />
+
       <header className="quest-heading">
         <Link href="/habits" title="Manage habits">
           <p className="monarch-kicker">[DAILY QUEST]</p>

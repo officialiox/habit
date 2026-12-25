@@ -12,31 +12,27 @@
 .monarch-shell .player-bar {height:11px}
 .monarch-shell .player-bar div {transition:width .5s ease}
 @media(min-width:981px){
-  .monarch-shell {--u:clamp(.8px,.063vw,.87px);--rail:62px}
-  .monarch-shell .monarch-nav a {font-size:14px;padding-inline:8px;gap:7px}
+  .monarch-shell {--u:clamp(.8px,.063vw,.87px)}
+  .monarch-shell .monarch-nav a {font-size:14px;padding-inline:clamp(9px,1.1vw,17px);height:30px}
   .monarch-shell .overview-header h1,.monarch-shell main:not(.monarch-main) h1 {font-size:27px}
   .monarch-shell .monarch-kicker {font-size:10.5px}
   .monarch-shell .monarch-title,.monarch-shell main:not(.monarch-main) h2 {font-size:19px}
-  .monarch-shell .monarch-panel.player-card {min-height:180px;padding:17px 20px}
-  .monarch-shell .player-progress h2 {font-size:40px}
+  .monarch-shell .monarch-panel.player-card {min-height:188px;padding:22px 24px}
+  .monarch-shell .player-progress h2 {font-size:28px}
   .monarch-shell .player-stats > * {min-height:58px}
-  .monarch-shell .dashboard-pair {margin-top:15px;gap:15px;min-height:0}
-  .monarch-shell :is(.daily-quests,.nutrition-panel).monarch-panel {min-height:315px;padding:16px}
+  .monarch-shell .dashboard-pair {margin-top:24px;gap:24px;min-height:0}
+  .monarch-shell :is(.daily-quests,.nutrition-panel).monarch-panel {min-height:264px;padding:20px}
   .monarch-shell .quest-heading,.monarch-shell .quest-mandatory {margin-bottom:12px}
   .monarch-shell .quest-line {padding-inline:12px;font-size:14px;min-height:34px}
   .monarch-shell .quest-mandatory .quest-line {min-height:42px}
-  .monarch-shell .nutrition-donut {width:110px}
-  .monarch-shell .nutrition-meals a {min-height:48px}
-  .monarch-shell .nutrition-snacks {min-height:44px;margin-top:10px}
-  .monarch-shell .dashboard-secondary .monarch-panel {min-height:145px;padding:14px 18px}
+  .monarch-shell .dashboard-secondary .monarch-panel {min-height:162px;padding:20px}
   .monarch-shell .reward-detail {min-height:60px;padding:8px 16px}
   .monarch-shell .monarch-button {min-height:36px}
   .monarch-shell main .hud-panel:is(.p-6,.p-8) {padding:18px}
   .monarch-shell main :is(.gap-6,.gap-8) {gap:16px}
 }
-@media(max-width:1150px){
-  .monarch-shell {--rail:0px}
-  .monarch-shell :is(.monarch-rail,.monarch-nav,.nav-wallet::before) {display:none}
+@media(max-width:1000px){
+  .monarch-shell .monarch-nav {display:none}
   .monarch-shell .mobile-menu {display:grid;place-items:center;width:44px;height:44px}
   .monarch-shell .nav-wallet {margin-left:auto}
 }
@@ -55,7 +51,7 @@
 [data-winter=true] .player-bar div {background:linear-gradient(90deg,#7b4db5,#c4b5fd)}
 .ice-range {display:none}
 [data-winter=true][data-atmosphere=true] .ice-range {
-  display:block;left:46%;width:34%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 76%,transparent);
+  display:block;left:57%;width:28%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 76%,transparent);
   background:url('/frost-range.svg') center bottom/100% 80% no-repeat,radial-gradient(ellipse,#c4b5fd38,transparent 69%);
 }
 [data-winter=true][data-atmosphere=true] .player-card::before {
@@ -83,7 +79,7 @@
   box-shadow:0 -14px #bae6fd,12px 8px #c4b5fd,-14px -5px white,-8px 13px #bae6fd,12px -9px white;animation:burst .55s ease-out;
 }
 [data-frost=true] .habit-level::after,
-[data-frost=true] .player-card:has(~ .dashboard-pair [role=status].quest-feedback)::after {left:63%;border:1px solid #bae6fd;animation:burst .8s,ring .8s}
+[data-frost=true] .player-card:has(~ .dashboard-pair [role=status].quest-feedback)::after {left:71%;border:1px solid #bae6fd;animation:burst .8s,ring .8s}
 [data-frost=true] .player-card:has(~ .dashboard-pair [role=status].quest-feedback)::before {animation:moon 1.4s}
 @media(max-width:680px){[data-frost=true] .player-card:has(~ .dashboard-pair [role=status].quest-feedback)::after {left:76%;top:50px}}
 @keyframes moon {50%{filter:drop-shadow(0 0 9px #c4b5fdbb) brightness(1.13)}}

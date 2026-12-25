@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
+import { Check, ShieldCheck } from 'lucide-react';
 import { completePenalty } from '@/lib/actions/penalties';
 
 type Item = {id: string; title: string; source_type: string; source_date: string};
@@ -22,7 +22,7 @@ export function DashboardPenalties({ items }: {items: Item[]}) {
     }
   }
 
-  if (!items.length) return <div className="debt-clear">All clear — no active penalties</div>;
+  if (!items.length) return <div className="debt-clear"><ShieldCheck size={18} aria-hidden/>All clear — no active penalties</div>;
   return (
     <div className="space-y-2">
       {items.slice(0,3).map(p => (

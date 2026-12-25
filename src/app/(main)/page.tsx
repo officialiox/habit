@@ -1,6 +1,6 @@
 import { WinterSnowfall } from '@/components/appearance';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Gift, Sparkle } from 'lucide-react';
+import { ArrowRight, Calendar, Gift } from 'lucide-react';
 import { getHabitData } from '@/lib/actions/habits';
 import { getRewardData } from '@/lib/actions/rewards';
 import { getPenaltyData } from '@/lib/actions/penalties';
@@ -24,17 +24,16 @@ function PlayerCard({ profile }: Pick<Rewards, 'profile'>) {
       <span className="monarch-corners" aria-hidden="true" />
       <div className="ice-range" aria-hidden="true"><WinterSnowfall hero/><i/></div>
       <div className="player-progress">
-        <span className="monarch-badge player-rank"><Sparkle aria-hidden="true"/>{rankTitle(profile.level)}</span>
+        <span className="monarch-badge player-rank">{rankTitle(profile.level)}</span>
         <h2>Level {profile.level}</h2>
         <div className="player-experience">
-          <div className="player-labels">
-            <span>Experience</span>
-            <span>{xp} / {target} XP</span>
-            <span>{Math.floor(pct)}% to next level</span>
-          </div>
           <div className="player-bar" role="progressbar" aria-label="Experience" aria-valuenow={xp} aria-valuemax={target}>
             <div style={{width: pct + '%'}} />
-            {[20, 40, 60, 80].map(n => <i key={n} style={{left: n + '%'}}/>)}
+          </div>
+          <div className="player-labels">
+            <span className="sr-only">Experience</span>
+            <span>{xp} / {target} XP</span>
+            <span>{Math.floor(pct)}% to next level</span>
           </div>
         </div>
       </div>
@@ -66,7 +65,6 @@ function NextUnlock({ rewards, profile }: Pick<Rewards, 'rewards' | 'profile'>) 
 
   return (
     <section className="monarch-panel unlock-card" aria-labelledby="unlock-title">
-      <span className="monarch-corners" aria-hidden="true" />
       <header>
         <div>
           <p className="monarch-kicker">[Reward]</p>
@@ -75,7 +73,7 @@ function NextUnlock({ rewards, profile }: Pick<Rewards, 'rewards' | 'profile'>) 
         <Link href="/rewards">Shadow Shop <ArrowRight aria-hidden="true"/></Link>
       </header>
       <Link href="/rewards" className="reward-detail">
-        <h3 className="flex items-center gap-2"><Gift aria-hidden size={19} className="shrink-0 text-amber-400"/>{reward.title}</h3>
+        <h3 className="flex items-center gap-2"><span className="gift-tile"><Gift aria-hidden size={20}/></span>{reward.title}</h3>
         {reward.description && <p>{reward.description}</p>}
         {!requirements.length && <span>Ready to claim</span>}
         {requirements.map(({label, value, target}) => (
@@ -123,7 +121,6 @@ export default async function Dashboard() {
       </div>
       <div className="dashboard-pair dashboard-secondary">
         <section className={'monarch-panel alert-card' + (pending.length ? ' has-debt' : '')}>
-          <span className="monarch-corners" aria-hidden="true" />
           <header>
             <p className="monarch-kicker">[Alert]</p>
             <h2 className="monarch-title"><Link href="/penalties">Penalty quest</Link></h2>

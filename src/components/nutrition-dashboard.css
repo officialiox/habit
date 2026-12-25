@@ -1,268 +1,36 @@
-.nutrition-panel {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  padding: calc(13 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u));
-  color: #faf5ff;
-  font-size: max(12px, calc(16 * var(--u)));
-  line-height: 1.2;
+.nutrition-panel {padding:20px;container-type:inline-size}
+.nutrition-header,.nutrition-key,.nutrition-key li {display:flex;align-items:center}
+.nutrition-header {justify-content:space-between;gap:8px;margin-bottom:18px}
+.nutrition-summary {display:grid;grid-template-columns:26% minmax(0,1fr);align-items:center;gap:5%}
+.nutrition-target {text-align:center;color:#bdb1cc;font-size:13px}
+.nutrition-donut {display:flex;position:relative;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;color:#faf5ff;margin:0 auto 10px;max-width:136px}
+.nutrition-donut svg {position:absolute;inset:0;width:100%;height:100%}
+.nutrition-donut strong {font-size:min(6cqw,32px);line-height:1.15}
+.nutrition-donut .nutrition-long-total {font-size:min(4.3cqw,21px)}
+.nutrition-donut span {font-size:12px;color:#d6c1e8}
+.nutrition-remaining strong {font-weight:400}
+.nutrition-target progress {width:100%;height:5px;accent-color:#9a6bcc}
+.nutrition-details {display:grid;gap:12px;min-width:0}
+.nutrition-key {gap:6px 4%;font-size:clamp(12px,2.7cqw,15px);flex-wrap:wrap;color:#d6c1e8}
+.nutrition-key li {gap:5px}
+.nutrition-key i {width:9px;height:9px;border-radius:50%;opacity:.73}
+.nutrition-meals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.nutrition-meals a,.nutrition-snacks {
+  background:#d6c1e809;border:1px solid #7b4db54a;border-radius:9px;
+  padding:10px 12px;display:grid;gap:3px;font-size:14px;align-content:center;
 }
-
-.nutrition-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(10 * var(--u));
-  padding: 0 calc(7 * var(--u));
-}
-
-.nutrition-header .monarch-title {
-  margin-top: calc(5 * var(--u));
-  text-transform: uppercase;
-}
-
-.nutrition-header a:hover { color: #ebc2ff; }
-.nutrition-header .monarch-badge {
-  flex: none;
-  transform: translateY(calc(5 * var(--u)));
-}
-
-.nutrition-summary {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: calc(39 * var(--u));
-  margin: calc(6 * var(--u)) calc(31 * var(--u)) calc(8 * var(--u)) calc(25 * var(--u));
-}
-
-.nutrition-donut {
-  position: relative;
-  flex: none;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  width: calc(130 * var(--u));
-  aspect-ratio: 1;
-  line-height: 1.15;
-}
-
-.nutrition-donut svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.nutrition-donut strong,
-.nutrition-remaining strong,
-.nutrition-snacks h3,
-.nutrition-snacks .monarch-button {
-  font-family: var(--display);
-}
-
-.nutrition-donut strong {
-  font-size: calc(32 * var(--u));
-  font-weight: 800;
-}
-
-.nutrition-donut .nutrition-long-total { font-size: calc(22 * var(--u)); }
-
-.nutrition-donut span {
-  color: #ebd4fa;
-  font-size: max(10px, calc(14 * var(--u)));
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-
-.nutrition-target {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  margin-bottom: calc(18 * var(--u));
-  padding: 0 0 calc(4 * var(--u)) calc(32 * var(--u));
-  border-left: 1px solid #744783;
-  font-weight: 450;
-}
-
-.nutrition-target > p { color: #efd9ff; }
-.nutrition-remaining {
-  margin-top: calc(2 * var(--u));
-  font-size: max(19px, calc(28 * var(--u)));
-}
-
-.nutrition-remaining strong { font-weight: 800; }
-
-.nutrition-target progress {
-  position: absolute;
-  display: block;
-  appearance: none;
-  border: 0;
-  background: #391949;
-  border-radius: 2px;
-  overflow: hidden;
-  height: 3px;
-  right: 0;
-  width: calc(100% - 32 * var(--u));
-  margin-top: calc(6 * var(--u));
-}
-
-.nutrition-target progress::-webkit-progress-bar { background: #391949; }
-.nutrition-target progress::-webkit-progress-value { background: #b478d9; }
-.nutrition-target progress::-moz-progress-bar { background: #b478d9; }
-
-.nutrition-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: calc(16 * var(--u));
-  row-gap: 3px;
-  font-size: max(11px, calc(15.5 * var(--u)));
-}
-
-.nutrition-key li {
-  display: flex;
-  align-items: center;
-  gap: calc(11 * var(--u));
-  white-space: nowrap;
-}
-
-.nutrition-key li + li {
-  position: relative;
-  padding-left: calc(22 * var(--u));
-}
-.nutrition-key li + li::before {
-  content: '';
-  position: absolute;
-  height: 100%;
-  left: calc(4 * var(--u));
-  border-left: 1px solid #80518e;
-}
-
-.nutrition-key i {
-  width: calc(15 * var(--u));
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: inset 0 1px 2px #ffffff63;
-}
-
-.nutrition-meals {
-  display: grid;
-  grid-template-columns: 1.04fr 1fr 1fr;
-  gap: calc(14 * var(--u));
-}
-
-.nutrition-meals a,
-.nutrition-snacks {
-  border: 1px solid #693780;
-  border-radius: calc(10 * var(--u));
-}
-
-.nutrition-meals a {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  min-height: calc(61 * var(--u));
-  padding: calc(5 * var(--u)) calc(23 * var(--u));
-  color: #f1e3ff;
-  background: #0903108a;
-  font-size: max(11px, calc(15 * var(--u)));
-  font-weight: 500;
-}
-
-.nutrition-meals a:hover { border-color: #c077f0; }
-.nutrition-meals span { text-transform: capitalize; }
-.nutrition-meals strong {
-  margin-top: calc(2 * var(--u));
-  color: #fff;
-  font-size: max(13px, calc(19 * var(--u)));
-  overflow-wrap: anywhere;
-}
-
-.nutrition-snacks {
-  display: flex;
-  align-items: center;
-  gap: calc(18 * var(--u));
-  flex-wrap: wrap;
-  min-height: calc(52 * var(--u));
-  margin: calc(16 * var(--u)) calc(2 * var(--u)) 0;
-  padding: calc(5 * var(--u)) calc(14 * var(--u)) calc(5 * var(--u)) calc(19 * var(--u));
-  background: linear-gradient(110deg, #31144062, #2411308a);
-}
-
-.nutrition-snacks > svg {
-  width: calc(32 * var(--u));
-  height: calc(32 * var(--u));
-  color: #efbcff;
-}
-
-.nutrition-snacks h3 {
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.nutrition-snacks > span {
-  margin-left: calc(11 * var(--u));
-  color: #eed8ff;
-  font-weight: 500;
-}
-
-.nutrition-snacks .monarch-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .2em;
-  margin-left: auto;
-  padding: 0 calc(13 * var(--u));
-  height: calc(33 * var(--u));
-  font-size: max(11px, calc(14 * var(--u)));
-  font-weight: 800;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.nutrition-snacks .monarch-button svg { width: 1em; height: 1em; }
-
-@container (max-width: 475px) {
-  .nutrition-summary {
-    gap: 4%;
-    margin-inline: 0;
-  }
-  .nutrition-target {
-    padding-left: 4%;
-    margin-bottom: 0;
-  }
-  .nutrition-target progress { width: 94%; }
-  .nutrition-key li { gap: 5px; }
-  .nutrition-key li + li { padding-left: 8px; }
-  .nutrition-key li + li::before { display: none; }
-  .nutrition-meals a { padding-inline: 8px; }
-  .nutrition-snacks { gap: 8px; padding-inline: 9px; }
-  .nutrition-snacks > span { margin-left: 0; }
-}
-
-@container (max-width: 385px) {
-  .nutrition-header { padding: 0; }
-  .nutrition-header .monarch-title { font-size: 16px; line-height: 1.2; }
-  .nutrition-header .monarch-badge { font-size: 10px; padding-inline: 6px; }
-  .nutrition-summary { margin-block: 12px; }
-  .nutrition-donut { width: 31%; }
-  .nutrition-donut .nutrition-long-total { font-size: 5.5cqw; }
-  .nutrition-key { flex-direction: column; gap: 4px; align-items: flex-start; }
-  .nutrition-key li + li { padding: 0; border: none; }
-  .nutrition-remaining { font-size: 17px; }
-  .nutrition-meals { gap: 6px; }
-  .nutrition-meals a { padding-inline: 5px; }
-  .nutrition-snacks {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3px;
-    margin-inline: 0;
-    padding-block: 8px;
-  }
-  .nutrition-snacks > svg { display: none; }
-  .nutrition-snacks .monarch-button { grid-area: 1 / 2 / 3; height: 34px; }
+.nutrition-meals a {min-height:60px;overflow-wrap:anywhere}
+.nutrition-meals a:hover {border-color:#9a6bcc}
+.nutrition-meals span,.nutrition-snacks h3 {color:#bcb0cb;font-size:13px;text-transform:capitalize}
+.nutrition-snacks {grid-template-columns:1fr auto;align-items:center}
+.nutrition-snacks h3 {text-transform:uppercase}
+.nutrition-snacks a {grid-area:1/2/3/3;text-transform:uppercase;gap:5px;min-height:36px}
+.nutrition-snacks svg {width:15px}
+@container (max-width:450px) {
+  .nutrition-summary {grid-template-columns:1fr;gap:14px}
+  .nutrition-donut {width:104px}
+  .nutrition-donut strong {font-size:24px}
+  .nutrition-donut .nutrition-long-total {font-size:16px}
+  .nutrition-key {justify-content:center}
+  .nutrition-meals a {padding:8px}
 }

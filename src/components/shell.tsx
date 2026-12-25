@@ -4,7 +4,7 @@ import { createContext, useContext, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Activity, Apple, BookOpen, CircleCheck, Flag, Gift, LayoutGrid, LogOut,
+  ChevronDown, Apple, BookOpen, CircleCheck, Flag, Gift, LayoutGrid, LogOut,
   Menu, MessageCircle, Settings, ShieldCheck, X,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
@@ -67,26 +67,18 @@ export function Shell({ children, status, pendingCount = 0 }: {
   return (
     <div className="monarch-shell">
       <WinterSnowfall />
-      <aside className="monarch-rail">
-        <button className="monarch-mark" onClick={open} title="Menu · Settings · Sign out" aria-label="Open account menu" aria-haspopup="dialog">
-          <svg viewBox="0 0 32 36" aria-hidden="true">
-            <path fill="#b05be2" d="M3 7 16 0l13 7v7l-7-3-6-3-6 3 5 3-7 4-5-3Z"/>
-            <path fill="#8b37cb" d="m10 11 13 7-7 4L3 15Z"/>
-            <path fill="#c578ed" d="m29 21-13 8-6-3-7-1v4l13 7 13-7Z"/>
-            <path fill="#a44bd7" d="M29 21v8l-7-4-6-3-5 3-8-4 13-7Z"/>
-          </svg>
-        </button>
-        <div className="rail-rule" />
-      </aside>
 
       <header className="monarch-top">
         <div className="monarch-top-row">
           <button className="mobile-menu" onClick={open} aria-label="Open navigation" aria-haspopup="dialog"><Menu/></button>
-          <Link href="/" className="monarch-brand"><Activity aria-hidden="true"/>Shadow System</Link>
+          <Link href="/" className="monarch-brand"><span aria-hidden="true" className="brand-crown"/>Shadow System</Link>
           <nav className="monarch-nav" aria-label="Main navigation">{nav}</nav>
-          <Link className="nav-wallet" href="/rewards" aria-label={coins + ' coins. Open Shadow Shop'}>
-            <span className="monarch-coin" aria-hidden="true"/>{coins}
-          </Link>
+          <div className="nav-wallet">
+            <Link href="/rewards" aria-label={coins + ' coins. Open Shadow Shop'}>
+              <span className="monarch-coin" aria-hidden="true"/>{coins}
+            </Link>
+            <button aria-label="Open account menu" aria-haspopup="dialog" onClick={open}><ChevronDown size={14}/></button>
+          </div>
         </div>
       </header>
 
