@@ -71,9 +71,21 @@
   height: var(--bar);
   border-bottom: 1px solid #592469;
   background: linear-gradient(100deg,#09040f,#110619 65%,#0b0512);
-  padding: 0 calc(13 * var(--u)) 0 calc(52 * var(--u));
-  gap: calc(45 * var(--u));
   white-space: nowrap;
+}
+.monarch-top-row, .monarch-shell .monarch-dashboard {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.monarch-top-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+@media (max-width: 1400px) {
+  .monarch-shell .monarch-main { padding-bottom: 84px; }
 }
 .monarch-brand {
   display: flex;
@@ -174,7 +186,7 @@
   position: relative;
   min-width: 0;
   border-radius: calc(10 * var(--u));
-  border: 1px solid #8649a5;
+  border: 1px solid rgba(123, 77, 181, .38);
   background: linear-gradient(115deg,#0c0513f7,#100619f7 60%,#0c0513fa);
   box-shadow: inset 0 0 30px #40115e1c,0 0 18px #4109581f;
   transition: border-color .18s;
@@ -184,15 +196,15 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  border: 2px solid #fceaff;
+  border: 2px solid #D6C1E8;
   pointer-events: none;
   z-index: 1;
-  --arm: calc(16 * var(--u));
+  --arm: 12px;
   mask: conic-gradient(black 0 0) top left, conic-gradient(black 0 0) top right,
         conic-gradient(black 0 0) bottom left, conic-gradient(black 0 0) bottom right;
   mask-size: var(--arm) var(--arm);
   mask-repeat: no-repeat;
-  filter: drop-shadow(0 0 2px #ca66ff);
+  opacity: .78;
 }
 .monarch-kicker, .monarch-title {
   font-family: var(--display);
@@ -242,14 +254,14 @@
 .monarch-button:active { filter: brightness(.92); }
 
 @media (max-width: 1220px) {
-  .monarch-top { padding-inline: 16px; gap: 15px; }
+  .monarch-top-row { gap: 12px; }
   .monarch-nav a { padding-inline: 9px; gap: 6px; }
   .monarch-brand { letter-spacing: .18em; }
   .nav-wallet::before { left: -14px; }
   .nav-wallet { margin-left: 8px; }
 }
 @media (min-width: 981px) and (max-width: 1080px) {
-  .monarch-top { gap: 10px; padding-inline: 12px; }
+  .monarch-top-row { gap: 10px; }
   .monarch-brand { letter-spacing: .12em; gap: 6px; }
   .monarch-nav { gap: 2px; }
   .monarch-nav a { padding-inline: 6px; }
@@ -264,7 +276,8 @@
 
 }
 @media (max-width: 480px) {
-  .monarch-top { padding-inline: 12px; gap: 8px; }
+  .monarch-top-row, .monarch-shell .monarch-dashboard { padding-inline: 12px; }
+  .monarch-top-row { gap: 8px; }
   .monarch-brand { font-size: 12px; gap: 7px; letter-spacing: .1em; }
   .monarch-brand svg { width: 22px; }
   .nav-wallet { min-width: 0; gap: 6px; padding: 0 10px; }

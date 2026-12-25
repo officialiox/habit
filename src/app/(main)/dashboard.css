@@ -1,6 +1,4 @@
 .monarch-dashboard {
-  width: min(88.2%, calc(1406 * var(--u)));
-  margin-inline: auto;
   padding-bottom: calc(20 * var(--u));
 }
 .overview-header, .overview-actions, .overview-actions time,
@@ -43,7 +41,6 @@
   background:
     radial-gradient(ellipse at 63% 105%,#34104c,transparent 65%),
     linear-gradient(106deg,#0e0617 5%,#11051b 55%,#180828);
-  border-color: #9e45c5;
 }
 .player-card::before {
   content: '';
@@ -207,13 +204,11 @@
 .unlock-progress progress::-moz-progress-bar { background: #b763ed; }
 
 @media (max-width: 1220px) {
-  .monarch-dashboard { width: 95%; }
   .player-progress { width: 54%; }
   .player-stats { width: 22%; }
   .player-stats > * { gap: 10px; padding-inline: 10px; }
 }
 @media (max-width: 980px) {
-  .monarch-dashboard { width: min(94%, 740px); }
   .dashboard-pair { grid-template-columns: minmax(0,1fr); }
   .monarch-panel.player-card { padding: 18px; }
   .player-progress { width: 60%; }
@@ -242,7 +237,6 @@
   .overview-header .monarch-kicker { letter-spacing: .11em; }
   .overview-actions time { display: none; }
   .add-quest { width: auto; padding: 0 10px; min-height: 38px; white-space: nowrap; }
-  .monarch-dashboard { width: calc(100% - 24px); }
   .dashboard-secondary .monarch-panel { padding: 15px; }
   .dashboard-secondary header { padding: 0; }
   .dashboard-secondary .monarch-title { font-size: 17px; }

@@ -80,12 +80,14 @@ export function Shell({ children, status, pendingCount = 0 }: {
       </aside>
 
       <header className="monarch-top">
-        <button className="mobile-menu" onClick={open} aria-label="Open navigation" aria-haspopup="dialog"><Menu/></button>
-        <Link href="/" className="monarch-brand"><Activity aria-hidden="true"/>Shadow System</Link>
-        <nav className="monarch-nav" aria-label="Main navigation">{nav}</nav>
-        <Link className="nav-wallet" href="/rewards" aria-label={coins + ' coins. Open Shadow Shop'}>
-          <span className="monarch-coin" aria-hidden="true"/>{coins}
-        </Link>
+        <div className="monarch-top-row">
+          <button className="mobile-menu" onClick={open} aria-label="Open navigation" aria-haspopup="dialog"><Menu/></button>
+          <Link href="/" className="monarch-brand"><Activity aria-hidden="true"/>Shadow System</Link>
+          <nav className="monarch-nav" aria-label="Main navigation">{nav}</nav>
+          <Link className="nav-wallet" href="/rewards" aria-label={coins + ' coins. Open Shadow Shop'}>
+            <span className="monarch-coin" aria-hidden="true"/>{coins}
+          </Link>
+        </div>
       </header>
 
       <dialog ref={drawer} className="monarch-drawer" aria-label="Navigation and account">

@@ -1,6 +1,6 @@
 import { WinterSnowfall } from '@/components/appearance';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Sparkle } from 'lucide-react';
+import { ArrowRight, Calendar, Gift, Sparkle } from 'lucide-react';
 import { getHabitData } from '@/lib/actions/habits';
 import { getRewardData } from '@/lib/actions/rewards';
 import { getPenaltyData } from '@/lib/actions/penalties';
@@ -75,14 +75,17 @@ function NextUnlock({ rewards, profile }: Pick<Rewards, 'rewards' | 'profile'>) 
         <Link href="/rewards">Shadow Shop <ArrowRight aria-hidden="true"/></Link>
       </header>
       <Link href="/rewards" className="reward-detail">
-        <h3>{reward.title}</h3>
+        <h3 className="flex items-center gap-2"><Gift aria-hidden size={19} className="shrink-0 text-amber-400"/>{reward.title}</h3>
         {reward.description && <p>{reward.description}</p>}
         {!requirements.length && <span>Ready to claim</span>}
         {requirements.map(({label, value, target}) => (
           <div key={label} className="unlock-progress">
             <div>
               <span className={requirements.length === 1 && label === 'Coins' ? 'sr-only' : ''}>{label}</span>
-              <span>{value} / {target}</span>
+              <span className={label === 'Coins' ? 'flex items-center gap-1.5 text-amber-400' : undefined}>
+                {label === 'Coins' && <span className="monarch-coin" aria-hidden="true"/>}
+                {value} / {target}
+              </span>
             </div>
             <progress aria-label={label} value={target ? Math.min(value, target) : 1} max={target || 1}/>
           </div>

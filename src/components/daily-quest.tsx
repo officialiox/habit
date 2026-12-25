@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Check, Clock3, X } from 'lucide-react';
+import { Check, Clock3, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { setHabitStatus } from '@/lib/actions/habits';
 import './daily-quest.css';
@@ -140,7 +140,7 @@ export function DailyQuest({ habits, logs, today }: DailyQuestProps) {
           <MidnightCountdown />
         </div>
         {mandatory.length ? (expanded ? mandatory : mandatory.slice(0,1)).map(questRow) : (
-          <Link className="quest-empty" href="/habits">Add a mandatory quest</Link>
+          <Link className="quest-empty" href="/habits"><Plus size={16} aria-hidden/>Add mandatory quest</Link>
         )}
       </div>
       <div className="quest-groups">
@@ -149,7 +149,7 @@ export function DailyQuest({ habits, logs, today }: DailyQuestProps) {
           return (
             <section className="quest-group" key={category}>
               <h3>{category === 'do' ? 'TO DO' : 'NOT TO DO'}</h3>
-              {group.length ? (expanded ? group : group.slice(0,2)).map(questRow) : <Link className="quest-empty" href="/habits">Add a quest</Link>}
+              {group.length ? (expanded ? group : group.slice(0,2)).map(questRow) : <Link className="quest-empty" href="/habits"><Plus size={16} aria-hidden/>Add quest</Link>}
             </section>
           );
         })}

@@ -1,8 +1,6 @@
 .monarch-shell {isolation:isolate; --bar:56px}
 .monarch-shell main {position:relative}
 .monarch-shell main:not(.monarch-main) {width:min(92%,1400px);margin:auto;padding:20px 0;font-size:15px}
-.monarch-shell .companion-dock > button:first-child {display:none}
-.monarch-shell .companion-dock > :last-child {bottom:0}
 .monarch-shell .monarch-drawer {overflow-y:auto}
 .appearance-menu summary {cursor:pointer;color:#c4b5fd;font-weight:600;padding:12px 0;margin-top:10px}
 .appearance {margin-top:0;border-block:1px solid #543769;padding:8px 0;font-size:14px}
@@ -15,8 +13,6 @@
 .monarch-shell .player-bar div {transition:width .5s ease}
 @media(min-width:981px){
   .monarch-shell {--u:clamp(.8px,.063vw,.87px);--rail:62px}
-  .monarch-shell .monarch-dashboard {width:min(92%,1400px)}
-  .monarch-shell .monarch-top {gap:16px;padding-inline:18px}
   .monarch-shell .monarch-nav a {font-size:14px;padding-inline:8px;gap:7px}
   .monarch-shell .overview-header h1,.monarch-shell main:not(.monarch-main) h1 {font-size:27px}
   .monarch-shell .monarch-kicker {font-size:10.5px}
@@ -45,7 +41,6 @@
   .monarch-shell .nav-wallet {margin-left:auto}
 }
 @media(max-width:980px){
-  .monarch-shell .monarch-main {padding-bottom:0}
   .monarch-shell .monarch-button,.monarch-drawer button,.appearance label,.view-quests,.monarch-shell .quest-check {min-height:44px}
   .appearance label {line-height:44px}
 }

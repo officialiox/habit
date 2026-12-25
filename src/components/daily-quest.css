@@ -119,8 +119,7 @@
   font-weight: 700;
 }
 
-.quest-mandatory .quest-line,
-.quest-mandatory .quest-empty {
+.quest-mandatory .quest-line {
   border-bottom: 1px solid #65377999;
   padding-inline: calc(16 * var(--u));
   min-height: calc(56 * var(--u));
@@ -175,7 +174,21 @@
   color: #d6c1e8;
   padding: calc(10 * var(--u)) calc(20 * var(--u));
 }
-.quest-empty:hover { text-decoration: underline; }
+.quest-empty {
+  min-height: 42px;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  border: 1px dashed #9a6bcc70;
+  border-radius: 7px;
+  background: #7b4db50d;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.quest-empty:is(:hover,:focus-visible) {
+  background: #7b4db526;
+  border-color: #b89adc;
+  color: #faf5ff;
+}
 
 @media (max-width: 980px) {
   .quest-check { min-height: 40px; }
