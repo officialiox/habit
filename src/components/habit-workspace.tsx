@@ -1,6 +1,8 @@
 'use client';
+import { FormModal } from './form-modal';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+
+import { useEffect, useState, type FormEvent } from 'react';
 import { Archive, ArchiveRestore, Check, History, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { saveHabit, setHabitActive, deleteHabit, setHabitStatus } from '@/lib/actions/habits';
 import { dateOffset } from '@/lib/dates';
@@ -17,6 +19,7 @@ export type HabitRow = {
   is_daily_quest: boolean;
   goal_id: string | null;
   default_penalty_id: string | null;
+  custom_penalty: string | null;
 };
 
 type Options = {
@@ -53,12 +56,10 @@ function QuestEditor({ habit, goals, penaltyTemplates, close }: Options & {
   habit: HabitRow | null;
   close: () => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
+
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,6 +75,7 @@ function QuestEditor({ habit, goals, penaltyTemplates, close }: Options & {
         is_daily_quest: form.has('is_daily_quest'),
         goal_id: String(form.get('goal_id') || '') || null,
         default_penalty_id: String(form.get('default_penalty_id') || '') || null,
+        custom_penalty: String(form.get('custom_penalty') || '').trim() || null,
         xp_reward: Number(form.get('xp_reward')),
         coin_reward: Number(form.get('coin_reward')),
       });
@@ -85,8 +87,7 @@ function QuestEditor({ habit, goals, penaltyTemplates, close }: Options & {
   }
 
   return (
-    <dialog ref={dialog} aria-labelledby="quest-heading" onCancel={event => saving ? event.preventDefault() : close()}
-      className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-lg border border-[#3E1F5E] bg-[#110A1A] p-5 text-[#FAF5FF] shadow-2xl backdrop:bg-black/75">
+    <FormModal labelledBy="quest-heading" busy={saving} onClose={close}>
       <form onSubmit={submit} className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 id="quest-heading" className="text-xl font-bold">{habit ? 'Edit quest' : 'Add quest'}</h2>
@@ -104,7 +105,10 @@ function QuestEditor({ habit, goals, penaltyTemplates, close }: Options & {
             {habit?.goal_id && !goals.some(g => g.id === habit.goal_id) && <option value={habit.goal_id}>Keep linked goal</option>}
             {goals.map(g => <option key={g.id} value={g.id}>{g.title}{g.status === 'paused' ? ' · Paused' : ''}</option>)}
           </select></label>
-          <label>Default penalty<select name="default_penalty_id" defaultValue={habit?.default_penalty_id ?? ''} className={field}>
+          <label>Custom Penalty (if missed / broken)
+            <input name="custom_penalty" defaultValue={habit?.custom_penalty ?? ''} placeholder="e.g. 25 extra push-ups" className={field}/>
+          </label>
+          <label>Fallback penalty template (optional)<select name="default_penalty_id" defaultValue={habit?.default_penalty_id ?? ''} className={field}>
             <option value="">Choose fallback by trigger</option>
             {penaltyTemplates.map(p => <option key={p.id} value={p.id}>{p.title} · {p.severity}</option>)}
           </select></label>
@@ -119,7 +123,7 @@ function QuestEditor({ habit, goals, penaltyTemplates, close }: Options & {
           <button disabled={saving} className={primary}>{saving ? 'Saving…' : 'Save quest'}</button>
         </div>
       </form>
-    </dialog>
+    </FormModal>
   );
 }
 
@@ -194,6 +198,11 @@ function QuestRow({ habit, days, statuses, edit, onLevel }: {
               <h3 className={'break-words text-sm font-semibold [overflow-wrap:anywhere] ' + (done ? 'text-emerald-400' : 'text-[#FAF5FF]')}>{habit.name}</h3>
               {habit.target_reps && <span title={habit.target_reps} className="max-w-full truncate rounded bg-[#3E1F5E]/60 px-1.5 py-0.5 text-[11px] text-[#D6C1E8]">{habit.target_reps}</span>}
             </div>
+            {habit.custom_penalty && (
+              <p className="mt-1 w-fit rounded border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 text-xs text-rose-300 [overflow-wrap:anywhere]">
+                Penalty: {habit.custom_penalty}
+              </p>
+            )}
             <p className="mt-1 text-xs tabular-nums text-[#B89ADC]">+{habit.xp_reward} XP · +{habit.coin_reward} coins</p>
           </div>
         </div>

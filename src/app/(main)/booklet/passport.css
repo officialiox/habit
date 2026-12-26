@@ -456,21 +456,10 @@
 .cp-finale .cp-foil { width: min(37cqw,155px); }
 .cp-finale .cp-foil div { font-size: min(7.5cqw,32px); }
 
-.cp-dialog {
-  margin: auto;
-  width: min(92vw,520px);
-  max-height: 90dvh;
-  padding: clamp(16px,4vw,28px);
-  background: #110A1A;
-  color: #FAF5FF;
-  border: 1px solid #7B4DB5;
-  border-radius: 14px;
-  overflow-wrap: anywhere;
-}
-.cp-dialog::backdrop { background: #07050ccc; backdrop-filter: blur(5px); }
+.cp-dialog { overflow-wrap: anywhere; }
 .cp-dialog form { display: grid; gap: 16px; }
 .cp-dialog header { justify-content: space-between; }
-.cp-dialog h2 { font: 750 22px var(--display); }
+.cp-dialog h2 { font: 750 22px "Monarch Display", sans-serif; }
 .cp-dialog footer { justify-content: flex-end; gap: 20px; }
 .cp-dialog label { font-weight: 600; font-size: 14px; }
 .cp-dialog :is(input,textarea) {

@@ -1,4 +1,6 @@
 'use client';
+import { FormModal } from './form-modal';
+
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
@@ -121,13 +123,10 @@ function Progress({ p }: {p: Passport}) {
 function Editor({ modal, busy, error, close, submit }: {
   modal: Modal; busy: boolean; error: string; close: () => void; submit: (event: FormEvent<HTMLFormElement>) => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { ref.current?.showModal(); }, []);
   const removing = modal.type === 'delete';
   const page = modal.type === 'create' ? null : modal.page;
   return (
-    <dialog className="cp-dialog" ref={ref} aria-labelledby="cp-dialog-title"
-      onCancel={e => busy ? e.preventDefault() : close()}>
+    <FormModal className="cp-dialog" labelledBy="cp-dialog-title" busy={busy} onClose={close}>
       <form onSubmit={submit}>
         <header>
           <h2 id="cp-dialog-title">{removing ? 'Delete page?' : page ? 'Edit page' : 'New page'}</h2>
@@ -146,7 +145,7 @@ function Editor({ modal, busy, error, close, submit }: {
           <button className="cp-button" disabled={busy}>{busy ? 'Working…' : removing ? 'Delete page' : 'Save page'}</button>
         </footer>
       </form>
-    </dialog>
+    </FormModal>
   );
 }
 
