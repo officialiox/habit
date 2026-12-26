@@ -72,19 +72,36 @@ export async function evaluatePreviousDay(){const{supabase,user}=await actor();c
  if(!changed)return{evaluated:false,penalties:0,date:yesterday};
  if(triggered){const {error}=await supabase.from('xp_events').insert({user_id:user.id,event_date:yesterday,delta_xp:0,delta_coins:0,reason:`Daily penalty evaluation: ${triggered} debt${triggered===1?'':'s'} assigned`});if(error)throw new Error(error.message);}
  revalidatePath('/');revalidatePath('/penalties');return{evaluated:true,penalties:triggered,date:yesterday};}
+export async function updateHabitPenalty(habitId: string, customPenalty: string) {
+  const {supabase, user} = await actor();
+  if (!clean(habitId) || typeof customPenalty !== 'string') {
+    return {error: 'Invalid habit or penalty.'};
+  }
+  const {data, error} = await supabase.from('habits')
+    .update({custom_penalty: customPenalty.trim() || null})
+    .eq('user_id', user.id).eq('id', habitId).eq('is_active', true)
+    .select('id').maybeSingle();
+  if (error) return {error: 'Could not save this penalty. Please try again.'};
+  if (!data) return {error: 'Active habit not found. Refresh and try again.'};
+  revalidatePath('/penalties');
+  revalidatePath('/habits');
+  return {error: null};
+}
+
 export async function getPenaltyData(){
  const{supabase,user}=await actor();
  try{
-  const [{data:penalties,error:pe},{data:templates,error:te},{data:profile,error:pro}]=await Promise.all([
+  const [{data:penalties,error:pe},{data:templates,error:te},{data:profile,error:pro},{data:habits,error:he}]=await Promise.all([
    supabase.from('user_penalties').select('id,user_id,template_id,title,source_type,source_date,status,completed_at,created_at').eq('user_id',user.id).order('source_date',{ascending:false}),
    supabase.from('penalty_templates').select('id,user_id,title,description,severity,applies_to,created_at').eq('user_id',user.id).order('created_at',{ascending:false}),
    supabase.from('profiles').select('last_evaluated_date').eq('user_id',user.id).single(),
+   supabase.from('habits').select('id,name,category,custom_penalty').eq('user_id',user.id).eq('is_active',true).order('name'),
   ]);
-  const queryError=pe??te??pro;
-  if(queryError)return{penalties:[],templates:[],lastEvaluatedDate:null,error:queryError.message};
-  if(!profile)return{penalties:[],templates:[],lastEvaluatedDate:null,error:'Profile not found.'};
-  return{penalties:penalties??[],templates:templates??[],lastEvaluatedDate:profile.last_evaluated_date,error:null};
- }catch(error){return{penalties:[],templates:[],lastEvaluatedDate:null,error:error instanceof Error?error.message:'Could not load penalty data.'};}
+  const queryError=pe??te??pro??he;
+  if(queryError)return{habits:[],penalties:[],templates:[],lastEvaluatedDate:null,error:queryError.message};
+  if(!profile)return{habits:[],penalties:[],templates:[],lastEvaluatedDate:null,error:'Profile not found.'};
+  return{habits:habits??[],penalties:penalties??[],templates:templates??[],lastEvaluatedDate:profile.last_evaluated_date,error:null};
+ }catch(error){return{habits:[],penalties:[],templates:[],lastEvaluatedDate:null,error:error instanceof Error?error.message:'Could not load penalty data.'};}
 }
 export async function getPenaltyTemplateOptions(){const{supabase,user}=await actor();const {data,error}=await supabase.from('penalty_templates').select('id,title,severity,applies_to').eq('user_id',user.id).order('title');if(error)throw new Error(error.message);return data??[];}
 
